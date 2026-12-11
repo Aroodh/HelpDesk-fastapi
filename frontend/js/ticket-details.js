@@ -8,6 +8,10 @@ const ticketId = new URLSearchParams(
     window.location.search
 ).get("id");
 
+// ==========================================
+// AUTHENTICATION CHECK
+// ==========================================
+
 if (!token || !ticketId || !/^\d+$/.test(ticketId)) {
     window.location.href = "../login.html";
 }
@@ -77,16 +81,15 @@ async function loadTicket() {
     document.getElementById("ticketPriority").textContent =
         ticket.priority;
 
-    // Update current status display
-    const currentStatus = document.getElementById("ticketCurrentStatus");
+    const currentStatus =
+        document.getElementById("ticketCurrentStatus");
 
     if (currentStatus) {
         currentStatus.textContent = ticket.status;
     }
 
-    // Customer page: read-only status
-    // Agent page: status dropdown
-    const statusElement = document.getElementById("ticketStatus");
+    const statusElement =
+        document.getElementById("ticketStatus");
 
     if (statusElement) {
 
@@ -238,11 +241,19 @@ function connectWebSocket() {
 
     if (!connectionStatus) return;
 
+    // Automatically select ws or wss.
     const wsProtocol =
-        window.location.protocol === "https:" ? "wss:" : "ws:";
+        API_BASE_URL.startsWith("https:") ? "wss:" : "ws:";
 
+    // Extract backend hostname.
+    const backendHost =
+        API_BASE_URL.replace(/^https?:\/\//, "");
+
+    // Connect to deployed backend.
     const wsUrl =
-        `${wsProtocol}//127.0.0.1:8000/ws/tickets/${ticketId}?token=${encodeURIComponent(token)}`;
+        `${wsProtocol}//${backendHost}/ws/tickets/${ticketId}?token=${encodeURIComponent(token)}`;
+
+    console.log("Connecting WebSocket:", wsUrl);
 
     socket = new WebSocket(wsUrl);
 
@@ -250,6 +261,8 @@ function connectWebSocket() {
 
         connectionStatus.textContent = "Connected";
         connectionStatus.style.color = "green";
+
+        console.log("WebSocket connected");
 
     };
 
@@ -271,17 +284,21 @@ function connectWebSocket() {
 
     };
 
-    socket.onerror = function () {
+    socket.onerror = function (error) {
 
         connectionStatus.textContent = "Connection error";
         connectionStatus.style.color = "red";
 
+        console.error("WebSocket error:", error);
+
     };
 
-    socket.onclose = function () {
+    socket.onclose = function (event) {
 
         connectionStatus.textContent = "Disconnected";
         connectionStatus.style.color = "red";
+
+        console.log("WebSocket disconnected:", event.code);
 
     };
 
@@ -332,7 +349,6 @@ async function loadAttachments() {
             const filename = document.createElement("div");
 
             filename.className = "attachment-name";
-
             filename.textContent = file.filename;
 
             const fileInfo = document.createElement("small");
@@ -348,9 +364,7 @@ async function loadAttachments() {
             const downloadButton = document.createElement("button");
 
             downloadButton.type = "button";
-
             downloadButton.className = "attachment-download";
-
             downloadButton.textContent = "Download";
 
             downloadButton.addEventListener("click", function () {
@@ -432,7 +446,6 @@ if (attachmentForm) {
         formData.append("file", file);
 
         uploadAttachmentBtn.disabled = true;
-
         uploadAttachmentBtn.textContent = "Uploading...";
 
         attachmentMessage.textContent = "";
@@ -470,13 +483,11 @@ if (attachmentForm) {
         } catch (error) {
 
             attachmentMessage.textContent = error.message;
-
             attachmentMessage.style.color = "red";
 
         } finally {
 
             uploadAttachmentBtn.disabled = false;
-
             uploadAttachmentBtn.textContent = "Upload File";
 
         }
@@ -524,7 +535,6 @@ async function downloadAttachment(attachmentId, filename) {
         const link = document.createElement("a");
 
         link.href = downloadUrl;
-
         link.download = filename;
 
         document.body.appendChild(link);
@@ -542,7 +552,6 @@ async function downloadAttachment(attachmentId, filename) {
         if (attachmentMessage) {
 
             attachmentMessage.textContent = error.message;
-
             attachmentMessage.style.color = "red";
 
         }
@@ -564,7 +573,6 @@ async function updateTicketStatus() {
     const message =
         document.getElementById("statusMessage");
 
-    // Only agents have a status dropdown.
     if (!statusElement || statusElement.tagName !== "SELECT") {
         return;
     }
@@ -606,10 +614,8 @@ async function updateTicketStatus() {
 
         }
 
-        // Update dropdown
         statusElement.value = data.status;
 
-        // Update current status display
         const currentStatus =
             document.getElementById("ticketCurrentStatus");
 
@@ -631,7 +637,6 @@ async function updateTicketStatus() {
         if (message) {
 
             message.textContent = error.message;
-
             message.style.color = "red";
 
         }
@@ -646,7 +651,6 @@ async function updateTicketStatus() {
 
 }
 
-// Make function available to HTML onclick.
 window.updateTicketStatus = updateTicketStatus;
 
 
@@ -671,7 +675,6 @@ async function initializePage() {
         if (messageError) {
 
             messageError.textContent = error.message;
-
             messageError.style.color = "red";
 
         } else {
