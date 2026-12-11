@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - HelpDesk</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>HelpDesk</h2>
+        <div>
+            <button onclick="goBack()">Dashboard</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="notification-container">
+
+        <div class="notification-heading">
+            <div>
+                <h1>Notifications 🔔</h1>
+                <p>Stay updated about your support tickets.</p>
+            </div>
+
+            <button id="markAllButton" onclick="markAllAsRead()">
+                Mark All as Read
+            </button>
+        </div>
+
+        <div class="notification-stats">
+            <span id="totalNotifications">Total: 0</span>
+            <span id="unreadNotifications">Unread: 0</span>
+        </div>
+
+        <p id="errorMessage"></p>
+
+        <div id="notificationList">
+            Loading notifications...
+        </div>
+
+    </main>
+
+    <script src="js/notifications.js"></script>
+</body>
+</html>

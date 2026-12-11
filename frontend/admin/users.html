@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users - HelpDesk</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>HelpDesk Admin</h2>
+        <div>
+            <a href="dashboard.html">Dashboard</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-users-container">
+        <h1>User Management</h1>
+        <p>View all registered customers, agents and administrators.</p>
+
+        <div class="filter-section">
+            <input
+                type="text"
+                id="searchUser"
+                placeholder="Search by name or email..."
+            >
+
+            <select id="roleFilter">
+                <option value="all">All Roles</option>
+                <option value="customer">Customers</option>
+                <option value="agent">Agents</option>
+                <option value="admin">Admins</option>
+            </select>
+        </div>
+
+        <p id="errorMessage"></p>
+
+        <div id="userList" class="user-list">
+            Loading users...
+        </div>
+    </main>
+
+    <script src="../js/users.js"></script>
+</body>
+</html>

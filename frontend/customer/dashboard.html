@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HelpDesk | Customer Dashboard</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">HelpDesk</h2>
+
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="#tickets">My Tickets</a>
+                <a href="#createTicket">Create Ticket</a>
+                <div class="notification-bell" onclick="openNotifications()">
+    🔔
+    <span id="notificationBadge">0</span>
+</div>
+            </nav>
+            
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Customer Dashboard</h2>
+                    <p>Manage your support requests</p>
+                </div>
+
+                <div class="profile">
+                    <span id="customerEmail">Customer</span>
+                </div>
+            </header>
+
+            <!-- Welcome -->
+            <section class="welcome-section">
+                <h1>Welcome back! 👋</h1>
+                <p>Track your support tickets and get help from our team.</p>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Tickets</p>
+                    <h2 id="totalTickets">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Open Tickets</p>
+                    <h2 id="openTickets">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>In Progress</p>
+                    <h2 id="progressTickets">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Resolved</p>
+                    <h2 id="resolvedTickets">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Tickets -->
+            <section class="tickets-section" id="tickets">
+
+                <div class="section-header">
+                    <div>
+                        <h2>My Support Tickets</h2>
+                        <p>View and manage your requests</p>
+                    </div>
+
+                    <button id="openCreateForm" class="primary-btn">
+                        + Create Ticket
+                    </button>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search tickets..."
+                >
+
+                <p id="loadingMessage">Loading tickets...</p>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Title</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ticketTableBody">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p id="emptyMessage" hidden>
+                    You haven't created any tickets yet.
+                </p>
+
+                <p id="errorMessage" class="error-message"></p>
+
+            </section>
+
+            <!-- Create Ticket Form -->
+            <section class="create-section" id="createTicket" hidden>
+
+                <h2>Create a Support Ticket</h2>
+
+                <form id="createTicketForm">
+
+                    <label for="title">Ticket Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        maxlength="200"
+                        required
+                    >
+
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        rows="4"
+                        required
+                    ></textarea>
+
+                    <label for="category">Category</label>
+                    <input
+                        type="text"
+                        id="category"
+                        placeholder="Example: Technical Support"
+                        required
+                    >
+
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">
+                            Submit Ticket
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelCreateForm"
+                            class="secondary-btn"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
+                    <p id="createMessage"></p>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/customer.js"></script>
+
+</body>
+</html>

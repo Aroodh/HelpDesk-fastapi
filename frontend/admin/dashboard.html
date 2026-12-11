@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - HelpDesk</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>HelpDesk - Admin Panel</h2>
+        <a href="users.html">Manage Users</a>
+        <a href="../notifications.html">🔔 Notifications</a>
+        <button onclick="logout()">Logout</button>
+        
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>Admin Dashboard</h1>
+        <p>Monitor and manage all support tickets.</p>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3 id="totalTickets">0</h3>
+                <p>Total Tickets</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="openTickets">0</h3>
+                <p>Open Tickets</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="progressTickets">0</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="resolvedTickets">0</h3>
+                <p>Resolved Tickets</p>
+            </div>
+
+        </section>
+
+        <!-- Ticket Management -->
+        <section class="admin-tickets">
+
+            <h2>All Support Tickets</h2>
+
+            <div class="filter-section">
+                <input
+                    type="text"
+                    id="searchTicket"
+                    placeholder="Search tickets..."
+                >
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+
+                <button onclick="loadTickets()">Search</button>
+            </div>
+
+            <div id="ticketList">
+                Loading tickets...
+            </div>
+
+            <p id="errorMessage"></p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

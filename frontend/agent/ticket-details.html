@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agent - Ticket Details</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/ticket-details.css">
+</head>
+
+<body>
+
+    <header class="ticket-header">
+
+        <div>
+            <h2>HelpDesk - Agent Panel</h2>
+            <p>Customer Support Management</p>
+        </div>
+
+        <div>
+            <a href="dashboard.html">← Back to Dashboard</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </header>
+
+
+    <main class="ticket-container">
+
+        <h1>Ticket Details</h1>
+
+
+        <!-- TICKET INFORMATION -->
+        <section class="ticket-info">
+
+            <h2 id="ticketTitle">Loading ticket...</h2>
+
+            <p id="ticketDescription"></p>
+
+            <div class="ticket-meta">
+
+                <span>
+                    Ticket ID: #<strong id="ticketId"></strong>
+                </span>
+
+                <span>
+                    Priority: <strong id="ticketPriority"></strong>
+                </span>
+
+                <span>
+                    Current Status:
+                    <strong id="ticketCurrentStatus">Loading...</strong>
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATE TICKET STATUS -->
+        <section class="status-section">
+
+            <h2>Update Ticket Status</h2>
+
+            <label for="ticketStatus">Select Status:</label>
+
+            <select id="ticketStatus">
+
+                <option value="open">Open</option>
+
+                <option value="in_progress">In Progress</option>
+
+                <option value="resolved">Resolved</option>
+
+                <option value="closed">Closed</option>
+
+            </select>
+
+            <button
+                type="button"
+                id="updateStatusBtn"
+                onclick="updateTicketStatus()">
+
+                Update Status
+
+            </button>
+
+            <p id="statusMessage"></p>
+
+        </section>
+
+
+        <!-- SUPPORT CONVERSATION -->
+        <section class="chat-section">
+
+            <div class="chat-header">
+
+                <h2>Support Conversation</h2>
+
+                <span id="connectionStatus">
+                    Connecting...
+                </span>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div id="chatMessages" class="chat-messages">
+
+                <p>No messages yet. Start the conversation!</p>
+
+            </div>
+
+
+            <!-- SEND MESSAGE -->
+            <form id="messageForm" class="message-form">
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Type your reply..."
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    Send
+                </button>
+
+            </form>
+
+            <p id="messageError"></p>
+
+        </section>
+
+
+        <!-- TICKET ATTACHMENTS -->
+        <section class="attachment-section">
+
+            <h2>Ticket Attachments</h2>
+
+            <p>
+                Upload supporting documents or images related to this ticket.
+            </p>
+
+
+            <!-- UPLOAD FORM -->
+            <form id="attachmentForm">
+
+                <input
+                    type="file"
+                    id="attachmentFile"
+                    accept=".jpg,.jpeg,.png,.pdf,.txt"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="uploadAttachmentBtn">
+
+                    Upload File
+
+                </button>
+
+            </form>
+
+
+            <!-- UPLOAD MESSAGE -->
+            <p id="attachmentMessage"></p>
+
+
+            <!-- UPLOADED FILES -->
+            <div class="uploaded-files">
+
+                <h3>Uploaded Files</h3>
+
+                <div id="attachmentList">
+
+                    Loading attachments...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/ticket-details.js"></script>
+
+    <script>
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "../login.html";
+        }
+    </script>
+
+</body>
+</html>

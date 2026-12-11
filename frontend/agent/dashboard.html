@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <header>
+        <h2>HelpDesk - Agent Panel</h2>
+        <a href="../notifications.html">🔔 Notifications</a>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+        <h1>Agent Dashboard</h1>
+        <p>Manage your assigned support tickets.</p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="totalTickets">0</h3>
+                <p>My Tickets</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="openTickets">0</h3>
+                <p>Open</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="progressTickets">0</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="resolvedTickets">0</h3>
+                <p>Resolved</p>
+            </div>
+        </section>
+
+        <h2>Assigned Tickets</h2>
+
+        <div id="ticketList">
+            Loading tickets...
+        </div>
+    </main>
+
+    <script src="../js/agent.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HelpDesk | Ticket Details</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/ticket-details.css">
+</head>
+
+<body>
+
+<div class="ticket-page">
+
+    <!-- HEADER -->
+    <header class="ticket-header">
+
+        <div>
+            <h2>HelpDesk</h2>
+            <p>Customer Support Portal</p>
+        </div>
+
+        <a href="dashboard.html">← Back to Dashboard</a>
+
+    </header>
+
+
+    <main class="ticket-container">
+
+        <!-- TICKET INFORMATION -->
+        <section class="ticket-info">
+
+            <h1 id="ticketTitle">Loading ticket...</h1>
+
+            <p id="ticketDescription"></p>
+
+            <div class="ticket-meta">
+
+                <span>
+                    Ticket ID: #<strong id="ticketId"></strong>
+                </span>
+
+                <span>
+                    Status: <strong id="ticketStatus"></strong>
+                </span>
+
+                <span>
+                    Priority: <strong id="ticketPriority"></strong>
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT CONVERSATION -->
+        <section class="chat-section">
+
+            <div class="chat-header">
+
+                <h2>Support Conversation</h2>
+
+                <span id="connectionStatus">
+                    Connecting...
+                </span>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div id="chatMessages" class="chat-messages">
+
+                <p>Loading conversation...</p>
+
+            </div>
+
+
+            <!-- SEND MESSAGE -->
+            <form id="messageForm" class="message-form">
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Type your message..."
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    Send
+                </button>
+
+            </form>
+
+            <p id="messageError"></p>
+
+        </section>
+
+
+        <!-- TICKET ATTACHMENTS -->
+        <section class="attachment-section">
+
+            <h2>Ticket Attachments</h2>
+
+            <p>
+                Upload documents or images related to your support ticket.
+            </p>
+
+
+            <!-- UPLOAD FORM -->
+            <form id="attachmentForm">
+
+                <input
+                    type="file"
+                    id="attachmentFile"
+                    accept=".jpg,.jpeg,.png,.pdf,.txt"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="uploadAttachmentBtn"
+                >
+                    Upload File
+                </button>
+
+            </form>
+
+
+            <!-- UPLOAD MESSAGE -->
+            <p id="attachmentMessage"></p>
+
+
+            <!-- ATTACHMENT LIST -->
+            <div class="uploaded-files">
+
+                <h3>Uploaded Files</h3>
+
+                <div id="attachmentList">
+
+                    Loading attachments...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/ticket-details.js"></script>
+
+</body>
+</html>
