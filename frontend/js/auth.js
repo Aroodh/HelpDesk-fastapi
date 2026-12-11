@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "https://helpdesk-fastapi-1.onrender.com";
+const API_BASE_URL = "https://helpdesk-fastapi.onrender.com";
 
 // =====================================
 // LOGIN FUNCTIONALITY

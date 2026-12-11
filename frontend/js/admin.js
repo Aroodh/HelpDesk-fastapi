@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "https://helpdesk-fastapi-1.onrender.com";
+const API_BASE_URL = "https://helpdesk-fastapi.onrender.com";
 
 const token = sessionStorage.getItem("access_token");
 const role = sessionStorage.getItem("user_role");
